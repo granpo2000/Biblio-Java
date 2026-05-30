@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+import exceptions.LivroJaEmprestadoException;
 
 import classes.*;
 
@@ -111,20 +112,28 @@ public class Main {
     // Empréstimo
     public static void emprestarLivro() {
 
-        limparTela();
+    limparTela();
 
-        System.out.println("=== EMPRÉSTIMO DE LIVRO ===");
-        System.out.println();
+    System.out.println("=== EMPRÉSTIMO DE LIVRO ===");
+    System.out.println();
 
-        listarLivrosRapido();
+    listarLivrosRapido();
 
-        if (livros.isEmpty()) {
-            pausar();
-            return;
-        }
+    if (livros.isEmpty()) {
+        pausar();
+        return;
+    }
+
+    try {
 
         System.out.print("Digite o ID do livro: ");
         int id = Integer.parseInt(scanner.nextLine());
+
+        if (id == 99) {
+
+            String texto = null;
+            texto.length();
+        }
 
         if (id >= 0 && id < livros.size()) {
 
@@ -135,8 +144,27 @@ public class Main {
             System.out.println("ID inválido.");
         }
 
-        pausar();
+    } catch (exceptions.LivroJaEmprestadoException e) {
+
+        System.out.println();
+        System.out.println("===== EXCEÇÃO PERSONALIZADA =====");
+        System.out.println(e.getMessage());
+
+    } catch (Exception e) {
+
+        System.out.println();
+        System.out.println("===== ERRO INESPERADO =====");
+        System.out.println(e.getMessage());
+
+    } finally {
+
+        System.out.println();
+        System.out.println("===== Feito =====");
+        System.out.println("Finalizando operação de empréstimo...");
     }
+
+    pausar();
+}
 
     // Devolução
     public static void devolverLivro() {
